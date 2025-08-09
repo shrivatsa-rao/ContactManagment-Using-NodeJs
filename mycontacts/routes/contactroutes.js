@@ -1,0 +1,21 @@
+const express = require("express");
+const router = express.Router();
+
+const {getContact,createContact,updateContact,deleteContact,getContactbyId}=require("../controller/contactController");
+const validatetoken = require("../middleware/ValidateToken");
+router.use(validatetoken)
+
+router.route("/").get(getContact);
+
+router.route("/").post(createContact);
+
+
+router.route("/:id").put(updateContact);
+
+
+router.route("/:id").get(getContactbyId);
+
+
+router.route("/:id").delete(deleteContact);
+
+module.exports = router;
